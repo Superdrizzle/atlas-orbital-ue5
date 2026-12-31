@@ -1,0 +1,8 @@
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+Data/DEM/**/*.f32
+!Data/DEM/mars/*.f32

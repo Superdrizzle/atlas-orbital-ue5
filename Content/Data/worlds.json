@@ -1,0 +1,1168 @@
+{
+ "worlds": [
+  {
+   "id": "mars",
+   "name": "Mars",
+   "accent": "#E4572E",
+   "radiusKm": 3389.5,
+   "gravityCmS2": 371,
+   "demSource": "NASA MGS MOLA DEM mosaic (USGS Astrogeology)",
+   "demTileRoot": "Data/DEM/mars",
+   "metersPerPixel": 463,
+   "locations": [
+    {
+     "id": "perseverance",
+     "name": "Perseverance",
+     "lat": 18.4447,
+     "lon": 77.4508,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "curiosity",
+     "name": "Curiosity",
+     "lat": -5.4,
+     "lon": 137.8,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "insight",
+     "name": "InSight",
+     "lat": 4.502,
+     "lon": 135.623,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "opportunity",
+     "name": "Opportunity",
+     "lat": -1.9462,
+     "lon": -5.5265999999999735,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "spirit",
+     "name": "Spirit",
+     "lat": -14.5718,
+     "lon": 175.4785,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "viking1",
+     "name": "Viking 1",
+     "lat": 22.48,
+     "lon": -48.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "viking2",
+     "name": "Viking 2",
+     "lat": 48.27,
+     "lon": 134.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "phoenix",
+     "name": "Phoenix",
+     "lat": 68.22,
+     "lon": -125.75,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "jezero",
+     "name": "Jezero Crater",
+     "lat": 18.27,
+     "lon": 77.72,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "olympus",
+     "name": "Olympus Mons",
+     "lat": 18.65,
+     "lon": -133.8,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "valles",
+     "name": "Valles Marineris",
+     "lat": -13.9,
+     "lon": -59.19999999999999,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "hellas",
+     "name": "Hellas Planitia",
+     "lat": -42.4,
+     "lon": 70.5,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "tharsis",
+     "name": "Tharsis Montes",
+     "lat": 0.8,
+     "lon": -112.4,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "elysium",
+     "name": "Elysium Mons",
+     "lat": 25.02,
+     "lon": 147.2,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "boreum",
+     "name": "Planum Boreum",
+     "lat": 86.5,
+     "lon": 0.0,
+     "description": "",
+     "heroImageUrl": ""
+    }
+   ]
+  },
+  {
+   "id": "moon",
+   "name": "Moon",
+   "accent": "#C0C8D4",
+   "radiusKm": 1737.4,
+   "gravityCmS2": 162,
+   "demSource": "NASA LRO LOLA DEM (USGS Astrogeology)",
+   "demTileRoot": "Data/DEM/moon",
+   "metersPerPixel": 118,
+   "locations": [
+    {
+     "id": "apollo11",
+     "name": "Apollo 11 Tranquility Base",
+     "lat": 0.674,
+     "lon": 23.473,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "apollo12",
+     "name": "Apollo 12",
+     "lat": -3.012,
+     "lon": -23.422,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "apollo14",
+     "name": "Apollo 14 Fra Mauro",
+     "lat": -3.645,
+     "lon": -17.471,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "apollo15",
+     "name": "Apollo 15 Hadley Rille",
+     "lat": 26.132,
+     "lon": 3.634,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "apollo16",
+     "name": "Apollo 16 Descartes",
+     "lat": -8.973,
+     "lon": 15.5,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "apollo17",
+     "name": "Apollo 17 Taurus-Littrow",
+     "lat": 20.19,
+     "lon": 30.772,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "luna9",
+     "name": "Luna 9",
+     "lat": 7.13,
+     "lon": -64.37,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "change4",
+     "name": "Chang\\",
+     "lat": -45.444,
+     "lon": 177.599,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "change5",
+     "name": "Chang\\",
+     "lat": 43.058,
+     "lon": -51.916,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "chandrayaan3",
+     "name": "Chandrayaan-3 Shiv Shakti Point",
+     "lat": -69.373,
+     "lon": 32.319,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "odysseus",
+     "name": "IM-1 Odysseus at Malapert A",
+     "lat": -80.13,
+     "lon": 1.44,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "tycho",
+     "name": "Tycho Crater",
+     "lat": -43.31,
+     "lon": -11.36,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "copernicus",
+     "name": "Copernicus Crater",
+     "lat": 9.62,
+     "lon": -20.08,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "imbrium",
+     "name": "Mare Imbrium",
+     "lat": 35.0,
+     "lon": -17.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "shackleton",
+     "name": "Shackleton Crater",
+     "lat": -89.9,
+     "lon": 0.0,
+     "description": "",
+     "heroImageUrl": ""
+    }
+   ]
+  },
+  {
+   "id": "mercury",
+   "name": "Mercury",
+   "accent": "#B08D57",
+   "radiusKm": 2439.7,
+   "gravityCmS2": 370,
+   "demSource": "NASA MESSENGER global DEM (USGS Astrogeology)",
+   "demTileRoot": "Data/DEM/mercury",
+   "metersPerPixel": 665,
+   "locations": [
+    {
+     "id": "caloris",
+     "name": "Caloris Basin",
+     "lat": 30.5,
+     "lon": 161.2,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "rachmaninoff",
+     "name": "Rachmaninoff Crater",
+     "lat": 27.6,
+     "lon": 57.6,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "raditladi",
+     "name": "Raditladi Basin",
+     "lat": 27.15,
+     "lon": 119.06,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "kuiper",
+     "name": "Kuiper Crater",
+     "lat": -11.35,
+     "lon": -31.23,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "debussy",
+     "name": "Debussy Crater",
+     "lat": -33.9,
+     "lon": 12.5,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "hokusai",
+     "name": "Hokusai Crater",
+     "lat": 57.84,
+     "lon": 16.65,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "apollodorus",
+     "name": "Apollodorus and the Spider",
+     "lat": 30.58,
+     "lon": 162.99,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "beethoven",
+     "name": "Beethoven Basin",
+     "lat": -20.0,
+     "lon": -124.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "rembrandt",
+     "name": "Rembrandt Basin",
+     "lat": -32.89,
+     "lon": 87.87,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "tolstoj",
+     "name": "Tolstoj Basin",
+     "lat": -16.3,
+     "lon": -163.5,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "shakespeare",
+     "name": "Shakespeare Basin",
+     "lat": 48.1,
+     "lon": -152.25,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery Rupes",
+     "lat": -54.7,
+     "lon": -37.24,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "nathair",
+     "name": "Nathair Facula",
+     "lat": 36.0,
+     "lon": 64.5,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "borealis",
+     "name": "Borealis Planitia",
+     "lat": 67.3,
+     "lon": 32.6,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "prokofiev",
+     "name": "Prokofiev Crater",
+     "lat": 85.77,
+     "lon": 62.92,
+     "description": "",
+     "heroImageUrl": ""
+    }
+   ]
+  },
+  {
+   "id": "venus",
+   "name": "Venus",
+   "accent": "#E8A33D",
+   "radiusKm": 6051.8,
+   "gravityCmS2": 887,
+   "demSource": "NASA Magellan altimetry / C3-MDIR (USGS)",
+   "demTileRoot": "Data/DEM/venus",
+   "metersPerPixel": 4641,
+   "locations": [
+    {
+     "id": "maxwell",
+     "name": "Maxwell Montes",
+     "lat": 65.2,
+     "lon": 3.3,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "lakshmi",
+     "name": "Lakshmi Planum",
+     "lat": 68.6,
+     "lon": -20.7,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "aphrodite",
+     "name": "Aphrodite Terra",
+     "lat": -5.8,
+     "lon": 104.8,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "beta",
+     "name": "Beta Regio",
+     "lat": 25.3,
+     "lon": -77.2,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "maat",
+     "name": "Maat Mons",
+     "lat": 0.5,
+     "lon": -165.4,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "idunn",
+     "name": "Idunn Mons",
+     "lat": -46.5,
+     "lon": -145.5,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "artemis",
+     "name": "Artemis Corona",
+     "lat": -35.0,
+     "lon": 135.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "mead",
+     "name": "Mead Crater",
+     "lat": 12.5,
+     "lon": 57.2,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "alpha",
+     "name": "Alpha Regio",
+     "lat": -25.5,
+     "lon": 0.3,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "atalanta",
+     "name": "Atalanta Planitia",
+     "lat": 45.6,
+     "lon": 165.8,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "venera13",
+     "name": "Venera 13 Landing Site",
+     "lat": -7.55,
+     "lon": -56.31,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "lada",
+     "name": "Lada Terra",
+     "lat": -62.5,
+     "lon": 20.0,
+     "description": "",
+     "heroImageUrl": ""
+    }
+   ]
+  },
+  {
+   "id": "titan",
+   "name": "Titan",
+   "accent": "#E07B2A",
+   "radiusKm": 2574.7,
+   "gravityCmS2": 135,
+   "demSource": "Cassini SAR/altimetry topography (USGS, ~95-97% coverage, gaps flat)",
+   "demTileRoot": "Data/DEM/titan",
+   "metersPerPixel": 1000,
+   "locations": [
+    {
+     "id": "huygens",
+     "name": "Huygens Landing Site",
+     "lat": -10.57,
+     "lon": 167.66,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "kraken",
+     "name": "Kraken Mare",
+     "lat": 68.0,
+     "lon": 50.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "ligeia",
+     "name": "Ligeia Mare",
+     "lat": 79.0,
+     "lon": 112.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "punga",
+     "name": "Punga Mare",
+     "lat": 85.1,
+     "lon": 20.3,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "ontario",
+     "name": "Ontario Lacus",
+     "lat": -72.0,
+     "lon": 177.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "xanadu",
+     "name": "Xanadu",
+     "lat": -15.0,
+     "lon": -100.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "shangrila",
+     "name": "Shangri-La",
+     "lat": -10.0,
+     "lon": -165.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "belet",
+     "name": "Belet",
+     "lat": -5.0,
+     "lon": 105.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "menrva",
+     "name": "Menrva Crater",
+     "lat": 20.1,
+     "lon": -87.2,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "sotra",
+     "name": "Sotra Patera and Doom Mons",
+     "lat": -14.54,
+     "lon": -40.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "hotei",
+     "name": "Hotei Arcus",
+     "lat": -28.0,
+     "lon": -79.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "tui",
+     "name": "Tui Regio",
+     "lat": -24.5,
+     "lon": -124.9,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "atmosphere",
+     "name": "Titan",
+     "lat": 0.0,
+     "lon": 0.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "haze",
+     "name": "Orange Haze and Tholins",
+     "lat": 15.0,
+     "lon": 90.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "methane-rain",
+     "name": "Methane Clouds and Rain",
+     "lat": -8.0,
+     "lon": 180.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "south-vortex",
+     "name": "South Polar Vortex",
+     "lat": -82.0,
+     "lon": 0.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "north-hood",
+     "name": "North Polar Hood and Clouds",
+     "lat": 82.0,
+     "lon": 0.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "subsurface-ocean",
+     "name": "Subsurface Ocean",
+     "lat": 45.0,
+     "lon": -120.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "ice-shell",
+     "name": "Ice Shell",
+     "lat": -38.0,
+     "lon": 118.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "organics",
+     "name": "Chemical Composition and Organics",
+     "lat": -12.0,
+     "lon": -158.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "cassini",
+     "name": "Cassini-Huygens Mission",
+     "lat": -13.0,
+     "lon": 164.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "dragonfly",
+     "name": "Dragonfly and Selk Crater",
+     "lat": 7.0,
+     "lon": 161.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "fensal",
+     "name": "Fensal",
+     "lat": 5.0,
+     "lon": 30.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "adiri",
+     "name": "Adiri",
+     "lat": -10.0,
+     "lon": 150.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "selk",
+     "name": "Selk Crater",
+     "lat": 7.8,
+     "lon": 161.8,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "vid-flumina",
+     "name": "Vid Flumina",
+     "lat": 72.9,
+     "lon": 117.75,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "mithrim",
+     "name": "Mithrim Montes",
+     "lat": -2.16,
+     "lon": -127.42,
+     "description": "",
+     "heroImageUrl": ""
+    }
+   ]
+  },
+  {
+   "id": "rhea",
+   "name": "Rhea",
+   "accent": "#A8C8E8",
+   "radiusKm": 763.8,
+   "gravityCmS2": 26,
+   "demSource": "Cassini ISS DTM mosaic (USGS, gaps flat)",
+   "demTileRoot": "Data/DEM/rhea",
+   "metersPerPixel": 500,
+   "locations": [
+    {
+     "id": "cassini_rhea",
+     "name": "Cassini Rhea Flybys",
+     "lat": -17.5,
+     "lon": -107.5,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "inktomi",
+     "name": "Inktomi",
+     "lat": -14.1,
+     "lon": -112.1,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "tirawa",
+     "name": "Tirawa",
+     "lat": 34.2,
+     "lon": -151.7,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "mamaldi",
+     "name": "Mamaldi",
+     "lat": 14.0,
+     "lon": 176.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "wispy",
+     "name": "Wispy Terrain",
+     "lat": -1.8,
+     "lon": -128.8,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "puchou",
+     "name": "Puchou Catenae",
+     "lat": 32.0,
+     "lon": -87.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "galunlati",
+     "name": "Galunlati Chasmata",
+     "lat": 38.0,
+     "lon": 70.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "yamsi",
+     "name": "Yamsi Chasmata",
+     "lat": -28.0,
+     "lon": 79.5,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "onokoro",
+     "name": "Onokoro Catenae",
+     "lat": -44.7,
+     "lon": 31.5,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "nzame",
+     "name": "Nzame",
+     "lat": 9.0,
+     "lon": -24.900000000000006,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "wakonda",
+     "name": "Wakonda",
+     "lat": 48.6,
+     "lon": 90.30000000000001,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "avaiki",
+     "name": "Avaiki Chasmata",
+     "lat": 25.0,
+     "lon": 81.0,
+     "description": "",
+     "heroImageUrl": ""
+    }
+   ]
+  },
+  {
+   "id": "enceladus",
+   "name": "Enceladus",
+   "accent": "#35D3E8",
+   "radiusKm": 252.1,
+   "gravityCmS2": 11,
+   "demSource": "Cassini ISS global DTM, Schenk & McKinnon 2024 (USGS)",
+   "demTileRoot": "Data/DEM/enceladus",
+   "metersPerPixel": 200,
+   "locations": [
+    {
+     "id": "south-polar-terrain",
+     "name": "South Polar Terrain & Plumes",
+     "lat": -80.0,
+     "lon": -30.0,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "baghdad-sulcus",
+     "name": "Baghdad Sulcus",
+     "lat": -86.91,
+     "lon": 129.46,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "damascus-sulcus",
+     "name": "Damascus Sulcus",
+     "lat": -80.59,
+     "lon": 74.13,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "cairo-sulcus",
+     "name": "Cairo Sulcus",
+     "lat": -81.62,
+     "lon": -154.48,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "alexandria-sulcus",
+     "name": "Alexandria Sulcus",
+     "lat": -75.63,
+     "lon": -137.56,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "ali-baba",
+     "name": "Ali Baba Crater",
+     "lat": 56.84,
+     "lon": -17.51,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "aladdin",
+     "name": "Aladdin Crater",
+     "lat": 62.69,
+     "lon": -22.14,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "samarkand-sulci",
+     "name": "Samarkand Sulci",
+     "lat": 30.0,
+     "lon": 32.5,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "harran-sulci",
+     "name": "Harran Sulci",
+     "lat": 26.39,
+     "lon": 114.07,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "diyar-planitia",
+     "name": "Diyar Planitia",
+     "lat": -13.4,
+     "lon": 108.05,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "cufa-ebony-dorsa",
+     "name": "Cufa Dorsa & Ebony Dorsum",
+     "lat": 3.19,
+     "lon": 73.83,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "anbar-fossae",
+     "name": "Anbar Fossae",
+     "lat": -8.76,
+     "lon": 36.68,
+     "description": "",
+     "heroImageUrl": ""
+    }
+   ]
+  },
+  {
+   "id": "ceres",
+   "name": "Ceres",
+   "accent": "#7FB3A3",
+   "radiusKm": 469.7,
+   "gravityCmS2": 27,
+   "demSource": "NASA Dawn FC HAMO DTM (USGS)",
+   "demTileRoot": "Data/DEM/ceres",
+   "metersPerPixel": 140,
+   "locations": [
+    {
+     "id": "occator",
+     "name": "Occator Crater",
+     "lat": 19.82,
+     "lon": -120.67,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "ahuna",
+     "name": "Ahuna Mons",
+     "lat": -10.48,
+     "lon": -43.8,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "kerwan",
+     "name": "Kerwan Basin",
+     "lat": -10.77,
+     "lon": 123.99,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "yalode",
+     "name": "Yalode Basin",
+     "lat": -42.58,
+     "lon": -67.52,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "urvara",
+     "name": "Urvara Crater",
+     "lat": -45.66,
+     "lon": -111.29,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "ezinu",
+     "name": "Ezinu Crater",
+     "lat": 43.2,
+     "lon": -164.3,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "juling",
+     "name": "Juling Crater",
+     "lat": -35.9,
+     "lon": 168.48,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "kupalo",
+     "name": "Kupalo Crater",
+     "lat": -39.44,
+     "lon": 173.2,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "haulani",
+     "name": "Haulani Crater",
+     "lat": 5.8,
+     "lon": 10.77,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "dantu",
+     "name": "Dantu Crater",
+     "lat": 24.3,
+     "lon": 138.23,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "nawish",
+     "name": "Nawish Crater",
+     "lat": 18.28,
+     "lon": -166.21,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "liberalia",
+     "name": "Liberalia Mons",
+     "lat": 6.02,
+     "lon": -48.99,
+     "description": "",
+     "heroImageUrl": ""
+    }
+   ]
+  },
+  {
+   "id": "vesta",
+   "name": "Vesta",
+   "accent": "#C08A4A",
+   "radiusKm": 262.7,
+   "gravityCmS2": 22,
+   "demSource": "NASA Dawn FC HAMO DTM (USGS)",
+   "demTileRoot": "Data/DEM/vesta",
+   "metersPerPixel": 60,
+   "locations": [
+    {
+     "id": "rheasilvia",
+     "name": "Rheasilvia Basin",
+     "lat": -71.95,
+     "lon": 86.3,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "veneneia",
+     "name": "Veneneia Basin",
+     "lat": -47.93,
+     "lon": -54.32,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "marcia",
+     "name": "Marcia Crater",
+     "lat": 8.98,
+     "lon": -20.45,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "calpurnia",
+     "name": "Calpurnia Crater",
+     "lat": 16.72,
+     "lon": -10.9,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "minucia",
+     "name": "Minucia Crater",
+     "lat": 20.2,
+     "lon": -2.8,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "oppia",
+     "name": "Oppia Crater",
+     "lat": -7.89,
+     "lon": 99.08,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "pinaria",
+     "name": "Pinaria Crater",
+     "lat": -29.54,
+     "lon": -178.37,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "aricia",
+     "name": "Aricia Tholus",
+     "lat": 13.38,
+     "lon": -48.45,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "drusilla",
+     "name": "Drusilla Crater",
+     "lat": -15.05,
+     "lon": 51.22,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "feralia",
+     "name": "Feralia Planitia",
+     "lat": 3.03,
+     "lon": 101.71,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "saturnalia",
+     "name": "Saturnalia Fossae",
+     "lat": 28.05,
+     "lon": 37.05,
+     "description": "",
+     "heroImageUrl": ""
+    },
+    {
+     "id": "divalia",
+     "name": "Divalia Fossae",
+     "lat": -9.05,
+     "lon": -163.77,
+     "description": "",
+     "heroImageUrl": ""
+    }
+   ]
+  }
+ ]
+}

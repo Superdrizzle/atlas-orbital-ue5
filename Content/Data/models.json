@@ -1,0 +1,136 @@
+{
+ "models": [
+  {
+   "id": "perseverance",
+   "name": "Perseverance",
+   "world": "any",
+   "glbUrl": "https://raw.githubusercontent.com/Superdrizzle/ares-atlas/main/docs/models/perseverance.glb",
+   "imageUrl": "https://images-assets.nasa.gov/image/KSC-20200402-PH-JPL01_0001/KSC-20200402-PH-JPL01_0001~medium.jpg",
+   "meshPath": "/Game/Models/perseverance.perseverance",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": true
+  },
+  {
+   "id": "curiosity",
+   "name": "Curiosity",
+   "world": "any",
+   "glbUrl": "https://raw.githubusercontent.com/Superdrizzle/ares-atlas/main/docs/models/curiosity.glb",
+   "imageUrl": "https://images-assets.nasa.gov/image/PIA16239/PIA16239~medium.jpg",
+   "meshPath": "/Game/Models/curiosity.curiosity",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": true
+  },
+  {
+   "id": "opportunity",
+   "name": "Opportunity",
+   "world": "any",
+   "glbUrl": "https://raw.githubusercontent.com/Superdrizzle/ares-atlas/main/docs/models/mer.glb",
+   "imageUrl": "https://images-assets.nasa.gov/image/PIA20285/PIA20285~small.jpg",
+   "meshPath": "/Game/Models/opportunity.opportunity",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": true
+  },
+  {
+   "id": "spirit",
+   "name": "Spirit",
+   "world": "any",
+   "glbUrl": "https://raw.githubusercontent.com/Superdrizzle/ares-atlas/main/docs/models/mer.glb",
+   "imageUrl": "https://images-assets.nasa.gov/image/PIA03253/PIA03253~medium.jpg",
+   "meshPath": "/Game/Models/spirit.spirit",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": true
+  },
+  {
+   "id": "ingenuity",
+   "name": "Ingenuity",
+   "world": "any",
+   "glbUrl": "https://raw.githubusercontent.com/Superdrizzle/ares-atlas/main/docs/models/ingenuity.glb",
+   "imageUrl": "https://images-assets.nasa.gov/image/PIA24466/PIA24466~medium.jpg",
+   "meshPath": "/Game/Models/ingenuity.ingenuity",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": false
+  },
+  {
+   "id": "insight",
+   "name": "InSight",
+   "world": "any",
+   "glbUrl": "https://raw.githubusercontent.com/Superdrizzle/ares-atlas/main/docs/models/insight.glb",
+   "imageUrl": "https://images-assets.nasa.gov/image/PIA22205/PIA22205~medium.jpg",
+   "meshPath": "/Game/Models/insight.insight",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": true
+  },
+  {
+   "id": "viking",
+   "name": "Viking",
+   "world": "any",
+   "glbUrl": "https://raw.githubusercontent.com/Superdrizzle/ares-atlas/main/docs/models/viking.glb",
+   "imageUrl": "https://images-assets.nasa.gov/image/PIA00567/PIA00567~thumb.jpg",
+   "meshPath": "/Game/Models/viking.viking",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": true
+  },
+  {
+   "id": "apollo-lm",
+   "name": "Apollo LM",
+   "world": "any",
+   "glbUrl": "https://raw.githubusercontent.com/Superdrizzle/luna-atlas/main/docs/models/lm.glb",
+   "imageUrl": "https://images-assets.nasa.gov/image/as14-66-9306/as14-66-9306~medium.jpg",
+   "meshPath": "/Game/Models/apollo-lm.apollo-lm",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": true
+  },
+  {
+   "id": "astronaut",
+   "name": "Astronaut",
+   "world": "any",
+   "glbUrl": "https://raw.githubusercontent.com/Superdrizzle/luna-atlas/main/docs/models/astronaut.glb",
+   "imageUrl": "https://images-assets.nasa.gov/image/S71-19509/S71-19509~medium.jpg",
+   "meshPath": "/Game/Models/astronaut.astronaut",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": true
+  },
+  {
+   "id": "lro",
+   "name": "LRO",
+   "world": "any",
+   "glbUrl": "https://raw.githubusercontent.com/Superdrizzle/luna-atlas/main/docs/models/lro.glb",
+   "imageUrl": "https://images-assets.nasa.gov/image/KSC-2009-2995/KSC-2009-2995~medium.jpg",
+   "meshPath": "/Game/Models/lro.lro",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": false
+  },
+  {
+   "id": "messenger",
+   "name": "MESSENGER",
+   "world": "any",
+   "glbUrl": "https://raw.githubusercontent.com/Superdrizzle/mercury-atlas/main/docs/models/messenger.glb",
+   "imageUrl": "https://images-assets.nasa.gov/image/PIA18145/PIA18145~medium.jpg",
+   "meshPath": "/Game/Models/messenger.messenger",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": false
+  },
+  {
+   "id": "cassini",
+   "name": "Cassini",
+   "world": "titan",
+   "glbUrl": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/c/Cassini.glb",
+   "imageUrl": "",
+   "meshPath": "/Game/Models/cassini.cassini",
+   "scale": 1.0,
+   "groundOffsetCm": 0,
+   "canDrive": false
+  }
+ ]
+}
