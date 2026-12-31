@@ -1,0 +1,24 @@
+name: Extract branding images
+on:
+  workflow_dispatch:
+  push:
+    paths: ['docs/branding/*.b64']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 PNGs
+        run: |
+          for f in docs/branding/*.png.b64; do
+            [ -e "$f" ] || continue
+            base64 -d "$f" > "${f%.b64}"
+            rm "$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/branding
+          git commit -m "Branding: mesh terrain + mesh rover images (extracted)" || echo "nothing to commit"
+          git push
