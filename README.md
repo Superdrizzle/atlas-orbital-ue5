@@ -1,4 +1,8 @@
+![Atlas Orbital — Unreal Engine 5](docs/branding/banner.png)
+
 # Atlas Orbital — Unreal Engine 5
+
+**Exploring beyond. Scanning what's next.**
 
 UE5 port of Atlas Orbital. **You do the scanning.** Start with a rover on
 a black map, traverse real topographic terrain, and reveal the world —
@@ -208,5 +212,9 @@ of them from the start.
   `Scripts/import_atlas.py` from the Android app (single source of truth)
 - `Scripts/fetch_dem_tiles.py` — DEM mosaic → streamed tiles
 - `Docs/SETUP.md`, `Docs/BLUEPRINTS.md`
+- `docs/branding/` — mesh terrain + mesh rover branding (banner, logo,
+  social banner, brand board, guidelines in `docs/branding/BRANDING.md`)
+
+<img src="docs/branding/logo.png" alt="Atlas Orbital UE5 icon — mesh rover on mesh terrain" width="320">
 
 Atlas Orbital Scanning · Exploring beyond. Scanning what's next.
