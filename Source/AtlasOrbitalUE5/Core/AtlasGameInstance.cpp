@@ -1,84 +1,229 @@
 #include "AtlasGameInstance.h"
 #include "Dom/JsonObject.h"
+#include "Dom/JsonValue.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 
-static FLinearColor ParseHex(const FString& Hex)
+DEFINE_LOG_CATEGORY(LogAtlas);
+
+namespace
 {
-    FColor C = FColor::FromHex(Hex);
-    return FLinearColor(C);
+    FLinearColor ParseHexColor(const FString& Hex)
+    {
+        if (Hex.IsEmpty()) return FLinearColor::White;
+        return FLinearColor::FromSRGBColor(FColor::FromHex(Hex));
+    }
+
+    FString JsonString(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Field)
+    {
+        FString Value;
+        return (Obj.IsValid() && Obj->TryGetStringField(Field, Value)) ? Value : FString();
+    }
+
+    double JsonNumber(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Field, double Default)
+    {
+        double Value = Default;
+        return (Obj.IsValid() && Obj->TryGetNumberField(Field, Value)) ? Value : Default;
+    }
+
+    bool JsonBool(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Field, bool Default)
+    {
+        bool Value = Default;
+        return (Obj.IsValid() && Obj->TryGetBoolField(Field, Value)) ? Value : Default;
+    }
+
+    bool ReadJsonFile(const FString& RelativeToContent, TSharedPtr<FJsonObject>& OutRoot)
+    {
+        // Catalogues live in Content/Data/*.json. Data/worlds.json is staged
+        // into the .pak by DefaultGame.ini, so this works in packaged builds too.
+        FString Text;
+        const FString Full = FPaths::ProjectContentDir() / RelativeToContent;
+        if (!FFileHelper::LoadFileToString(Text, *Full))
+        {
+            UE_LOG(LogAtlas, Error, TEXT("Missing catalogue file: %s"), *Full);
+            return false;
+        }
+        const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Text);
+        if (!FJsonSerializer::Deserialize(Reader, OutRoot) || !OutRoot.IsValid())
+        {
+            UE_LOG(LogAtlas, Error, TEXT("Failed to parse catalogue JSON: %s"), *Full);
+            return false;
+        }
+        return true;
+    }
 }
 
 void UAtlasGameInstance::Init()
 {
     Super::Init();
     // Content/Data/worlds.json + models.json ship with the project and are
-    // regenerated from the Android Atlas Orbital data by Scripts/import_atlas.py.
-    if (!LoadCatalogue(TEXT("Content/Data/worlds.json")))
-        UE_LOG(LogTemp, Error, TEXT("Atlas: worlds.json missing - run Scripts/import_atlas.py"));
-    LoadCatalogue(TEXT("Content/Data/models.json"));
+    // regenerated from the Atlas app data by Scripts/import_atlas.py.
+    const bool bWorlds = LoadWorlds(TEXT("Data/worlds.json"));
+    const bool bModels = LoadModels(TEXT("Data/models.json"));
+    EnsureSelectionIsValid();
+    UE_LOG(LogAtlas, Log, TEXT("Atlas catalogue: %d worlds, %d models (worlds.json %s, models.json %s)"),
+        Worlds.Num(), Models.Num(),
+        bWorlds ? TEXT("ok") : TEXT("FAILED"), bModels ? TEXT("ok") : TEXT("FAILED"));
 }
 
-bool UAtlasGameInstance::LoadCatalogue(const FString& RelativePath)
+bool UAtlasGameInstance::LoadWorlds(const FString& RelativeToContent)
 {
-    FString Text;
-    const FString Full = FPaths::ProjectDir() / RelativePath;
-    if (!FFileHelper::LoadFileToString(Text, *Full)) return false;
     TSharedPtr<FJsonObject> Root;
-    auto Reader = TJsonReaderFactory<>::Create(Text);
-    if (!FJsonSerializer::Deserialize(Reader, Root) || !Root.IsValid()) return false;
+    if (!ReadJsonFile(RelativeToContent, Root)) return false;
 
-    for (auto& V : Root->GetArrayField(TEXT("worlds")))
+    const TArray<TSharedPtr<FJsonValue>>* WorldValues = nullptr;
+    if (!Root->TryGetArrayField(TEXT("worlds"), WorldValues) || !WorldValues) return false;
+
+    Worlds.Reset();
+    for (const TSharedPtr<FJsonValue>& WorldValue : *WorldValues)
     {
-        auto O = V->AsObject(); FAtlasWorld W;
-        W.Id = O->GetStringField(TEXT("id"));
-        W.Name = O->GetStringField(TEXT("name"));
-        W.Accent = ParseHex(O->GetStringField(TEXT("accent")));
-        W.RadiusKm = O->GetNumberField(TEXT("radiusKm"));
-        W.Gravity = (float)O->GetNumberField(TEXT("gravityCmS2"));
-        W.DemSource = O->GetStringField(TEXT("demSource"));
-        W.DemTileRoot = O->GetStringField(TEXT("demTileRoot"));
-        W.MetersPerPixel = (float)O->GetNumberField(TEXT("metersPerPixel"));
-        for (auto& LV : O->GetArrayField(TEXT("locations")))
+        const TSharedPtr<FJsonObject> Obj = WorldValue.IsValid() ? WorldValue->AsObject() : nullptr;
+        if (!Obj.IsValid()) continue;
+
+        FAtlasWorld World;
+        World.Id = JsonString(Obj, TEXT("id"));
+        if (World.Id.IsEmpty()) continue;
+        World.Name = JsonString(Obj, TEXT("name"));
+        World.Accent = ParseHexColor(JsonString(Obj, TEXT("accent")));
+        World.RadiusKm = JsonNumber(Obj, TEXT("radiusKm"), World.RadiusKm);
+        World.Gravity = (float)JsonNumber(Obj, TEXT("gravityCmS2"), World.Gravity);
+        World.DemSource = JsonString(Obj, TEXT("demSource"));
+        World.DemTileRoot = JsonString(Obj, TEXT("demTileRoot"));
+        World.MetersPerPixel = (float)JsonNumber(Obj, TEXT("metersPerPixel"), World.MetersPerPixel);
+        World.VerticalExaggeration = (float)JsonNumber(Obj, TEXT("verticalExaggeration"), 1.0);
+        if (World.Gravity <= 0.f) World.Gravity = 1.f;
+        if (World.MetersPerPixel <= 0.f) World.MetersPerPixel = 1.f;
+        if (World.VerticalExaggeration <= 0.f) World.VerticalExaggeration = 1.f;
+
+        const TArray<TSharedPtr<FJsonValue>>* LocationValues = nullptr;
+        if (Obj->TryGetArrayField(TEXT("locations"), LocationValues) && LocationValues)
         {
-            auto LO = LV->AsObject(); FAtlasLocation L;
-            L.Id = LO->GetStringField(TEXT("id"));
-            L.Name = LO->GetStringField(TEXT("name"));
-            L.Latitude = LO->GetNumberField(TEXT("lat"));
-            L.Longitude = LO->GetNumberField(TEXT("lon"));
-            L.Description = LO->GetStringField(TEXT("description"));
-            L.HeroImageUrl = LO->GetStringField(TEXT("heroImageUrl"));
-            W.Locations.Add(L);
+            for (const TSharedPtr<FJsonValue>& LocationValue : *LocationValues)
+            {
+                const TSharedPtr<FJsonObject> LocObj = LocationValue.IsValid() ? LocationValue->AsObject() : nullptr;
+                if (!LocObj.IsValid()) continue;
+
+                FAtlasLocation Location;
+                Location.Id = JsonString(LocObj, TEXT("id"));
+                if (Location.Id.IsEmpty()) continue;
+                Location.Name = JsonString(LocObj, TEXT("name"));
+                Location.Subtitle = JsonString(LocObj, TEXT("subtitle"));
+                Location.Category = JsonString(LocObj, TEXT("category"));
+                Location.Type = JsonString(LocObj, TEXT("type"));
+                Location.Tag = JsonString(LocObj, TEXT("tag"));
+                Location.Latitude = JsonNumber(LocObj, TEXT("lat"), 0.0);
+                Location.Longitude = JsonNumber(LocObj, TEXT("lon"), 0.0);
+                Location.Description = JsonString(LocObj, TEXT("description"));
+                Location.Keywords = JsonString(LocObj, TEXT("keywords"));
+                Location.HeroImageUrl = JsonString(LocObj, TEXT("heroImageUrl"));
+
+                const TArray<TSharedPtr<FJsonValue>>* FactValues = nullptr;
+                if (LocObj->TryGetArrayField(TEXT("facts"), FactValues) && FactValues)
+                {
+                    for (const TSharedPtr<FJsonValue>& FactValue : *FactValues)
+                    {
+                        const TSharedPtr<FJsonObject> FactObj = FactValue.IsValid() ? FactValue->AsObject() : nullptr;
+                        if (!FactObj.IsValid()) continue;
+                        FAtlasFact Fact;
+                        Fact.Key = JsonString(FactObj, TEXT("key"));
+                        Fact.Value = JsonString(FactObj, TEXT("value"));
+                        if (!Fact.Key.IsEmpty()) Location.Facts.Add(MoveTemp(Fact));
+                    }
+                }
+                World.Locations.Add(MoveTemp(Location));
+            }
         }
-        Worlds.Add(W);
+        Worlds.Add(MoveTemp(World));
     }
-    for (auto& V : Root->GetArrayField(TEXT("models")))
+    return Worlds.Num() > 0;
+}
+
+bool UAtlasGameInstance::LoadModels(const FString& RelativeToContent)
+{
+    TSharedPtr<FJsonObject> Root;
+    if (!ReadJsonFile(RelativeToContent, Root)) return false;
+
+    const TArray<TSharedPtr<FJsonValue>>* ModelValues = nullptr;
+    if (!Root->TryGetArrayField(TEXT("models"), ModelValues) || !ModelValues) return false;
+
+    Models.Reset();
+    for (const TSharedPtr<FJsonValue>& ModelValue : *ModelValues)
     {
-        auto O = V->AsObject(); FAtlasModel M;
-        M.Id = O->GetStringField(TEXT("id"));
-        M.Name = O->GetStringField(TEXT("name"));
-        M.World = O->GetStringField(TEXT("world"));
-        M.GlbUrl = O->GetStringField(TEXT("glbUrl"));
-        M.ImageUrl = O->GetStringField(TEXT("imageUrl"));
-        M.MeshPath = FSoftObjectPath(O->GetStringField(TEXT("meshPath")));
-        M.Scale = (float)O->GetNumberField(TEXT("scale"));
-        M.GroundOffsetCm = (float)O->GetNumberField(TEXT("groundOffsetCm"));
-        M.bCanDrive = O->GetBoolField(TEXT("canDrive"));
-        Models.Add(M);
+        const TSharedPtr<FJsonObject> Obj = ModelValue.IsValid() ? ModelValue->AsObject() : nullptr;
+        if (!Obj.IsValid()) continue;
+
+        FAtlasModel Model;
+        Model.Id = JsonString(Obj, TEXT("id"));
+        if (Model.Id.IsEmpty()) continue;
+        Model.Name = JsonString(Obj, TEXT("name"));
+        Model.World = JsonString(Obj, TEXT("world"));
+        Model.GlbUrl = JsonString(Obj, TEXT("glbUrl"));
+        Model.ImageUrl = JsonString(Obj, TEXT("imageUrl"));
+        Model.MeshPath = FSoftObjectPath(JsonString(Obj, TEXT("meshPath")));
+        Model.Scale = (float)JsonNumber(Obj, TEXT("scale"), 1.0);
+        if (Model.Scale <= 0.f) Model.Scale = 1.f;
+        Model.GroundOffsetCm = (float)JsonNumber(Obj, TEXT("groundOffsetCm"), 0.0);
+        Model.bCanDrive = JsonBool(Obj, TEXT("canDrive"), true);
+        Models.Add(MoveTemp(Model));
     }
-    return true;
+    return Models.Num() > 0;
+}
+
+void UAtlasGameInstance::EnsureSelectionIsValid()
+{
+    if (!FindWorld(SelectedWorldId) && Worlds.Num() > 0)
+    {
+        SelectedWorldId = Worlds[0].Id;
+    }
+    if (!FindModel(SelectedModelId) && Models.Num() > 0)
+    {
+        SelectedModelId = FindModel(TEXT("perseverance")) ? TEXT("perseverance") : Models[0].Id;
+    }
+    const FAtlasWorld* World = FindWorld(SelectedWorldId);
+    if (World && !FindLocation(SelectedWorldId, SelectedLocationId))
+    {
+        // Default to the location that shares the selected model's name
+        // (Mars + perseverance -> Jezero's Perseverance pin), else the first pin.
+        SelectedLocationId = World->Locations.ContainsByPredicate(
+            [this](const FAtlasLocation& L) { return L.Id == SelectedModelId; })
+            ? SelectedModelId
+            : (World->Locations.Num() > 0 ? World->Locations[0].Id : FString());
+    }
 }
 
 const FAtlasWorld* UAtlasGameInstance::FindWorld(const FString& Id) const
-{ return Worlds.FindByPredicate([&](const FAtlasWorld& W){ return W.Id == Id; }); }
+{
+    return Worlds.FindByPredicate([&Id](const FAtlasWorld& W) { return W.Id == Id; });
+}
 
 const FAtlasLocation* UAtlasGameInstance::FindLocation(const FString& WorldId, const FString& LocationId) const
 {
-    const FAtlasWorld* W = FindWorld(WorldId);
-    return W ? W->Locations.FindByPredicate([&](const FAtlasLocation& L){ return L.Id == LocationId; }) : nullptr;
+    const FAtlasWorld* World = FindWorld(WorldId);
+    if (!World || LocationId.IsEmpty()) return nullptr;
+    return World->Locations.FindByPredicate([&LocationId](const FAtlasLocation& L) { return L.Id == LocationId; });
 }
 
 const FAtlasModel* UAtlasGameInstance::FindModel(const FString& Id) const
-{ return Models.FindByPredicate([&](const FAtlasModel& M){ return M.Id == Id; }); }
+{
+    return Models.FindByPredicate([&Id](const FAtlasModel& M) { return M.Id == Id; });
+}
+
+bool UAtlasGameInstance::TryFindWorld(const FString& Id, FAtlasWorld& OutWorld) const
+{
+    if (const FAtlasWorld* Found = FindWorld(Id)) { OutWorld = *Found; return true; }
+    return false;
+}
+
+bool UAtlasGameInstance::TryFindLocation(const FString& WorldId, const FString& LocationId, FAtlasLocation& OutLocation) const
+{
+    if (const FAtlasLocation* Found = FindLocation(WorldId, LocationId)) { OutLocation = *Found; return true; }
+    return false;
+}
+
+bool UAtlasGameInstance::TryFindModel(const FString& Id, FAtlasModel& OutModel) const
+{
+    if (const FAtlasModel* Found = FindModel(Id)) { OutModel = *Found; return true; }
+    return false;
+}

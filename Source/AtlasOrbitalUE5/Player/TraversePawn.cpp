@@ -1,5 +1,7 @@
 #include "TraversePawn.h"
 #include "Terrain/TopoTileStreamer.h"
+#include "Components/SceneComponent.h"
+#include "Components/InputComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
@@ -16,6 +18,13 @@ ATraversePawn::ATraversePawn()
     Arm->SetupAttachment(RootComponent);
     Arm->TargetArmLength = 1200.f;
     Arm->bUsePawnControlRotation = false;
+    // The arm uses absolute rotation so the camera stays level while the
+    // model pitches/rolls to follow the terrain slope.
+    Arm->bInheritPitch = false;
+    Arm->bInheritYaw = false;
+    Arm->bInheritRoll = false;
+    Arm->bDoCollisionTest = false;
+    Arm->SetRelativeRotation(FRotator(ArmPitch, ArmYaw, 0.f));
     Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
     Camera->SetupAttachment(Arm);
     AutoPossessPlayer = EAutoReceiveInput::Player0;
@@ -27,7 +36,7 @@ void ATraversePawn::ApplyModel(const FAtlasModel& Model)
     if (UStaticMesh* Mesh = Cast<UStaticMesh>(Model.MeshPath.TryLoad()))
         ModelMesh->SetStaticMesh(Mesh);
     else
-        UE_LOG(LogTemp, Warning,
+        UE_LOG(LogAtlas, Warning,
             TEXT("Atlas model %s not imported yet - import %s to %s (Docs/SETUP.md)"),
             *Model.Name, *Model.GlbUrl, *Model.MeshPath.ToString());
     ModelMesh->SetRelativeScale3D(FVector(Model.Scale));
@@ -37,42 +46,76 @@ void ATraversePawn::ApplyModel(const FAtlasModel& Model)
 void ATraversePawn::SetupPlayerInputComponent(UInputComponent* Input)
 {
     Super::SetupPlayerInputComponent(Input);
+    if (!Input) return;
     Input->BindAxis(TEXT("AtlasThrottle"), this, &ATraversePawn::OnThrottle);
     Input->BindAxis(TEXT("AtlasSteering"), this, &ATraversePawn::OnSteering);
     Input->BindAxis(TEXT("AtlasLookYaw"), this, &ATraversePawn::OnLookYaw);
     Input->BindAxis(TEXT("AtlasLookPitch"), this, &ATraversePawn::OnLookPitch);
     Input->BindAxis(TEXT("AtlasZoom"), this, &ATraversePawn::OnZoom);
 }
-void ATraversePawn::OnLookYaw(float V)   { Arm->AddRelativeRotation(FRotator(0, V * 2.f, 0)); }
-void ATraversePawn::OnLookPitch(float V) { Arm->AddRelativeRotation(FRotator(FMath::Clamp(V * 2.f, -60.f, 60.f), 0, 0)); }
-void ATraversePawn::OnZoom(float V)      { Arm->TargetArmLength = FMath::Clamp(Arm->TargetArmLength - V * 100.f, 300.f, 8000.f); }
+
+void ATraversePawn::OnLookYaw(float V)
+{
+    // Rotation state is accumulated on the pawn, so sensitivity is per
+    // second instead of per mouse delta and works identically for gamepad.
+    ArmYaw = FRotator::NormalizeAxis(ArmYaw + V * 2.f);
+    if (Arm) Arm->SetRelativeRotation(FRotator(ArmPitch, ArmYaw, 0.f));
+}
+
+void ATraversePawn::OnLookPitch(float V)
+{
+    ArmPitch = FMath::Clamp(ArmPitch + V * 2.f, MinPitchDeg, MaxPitchDeg);
+    if (Arm) Arm->SetRelativeRotation(FRotator(ArmPitch, ArmYaw, 0.f));
+}
+
+void ATraversePawn::OnZoom(float V)
+{
+    if (Arm)
+        Arm->TargetArmLength = FMath::Clamp(Arm->TargetArmLength - V * 100.f, 300.f, 8000.f);
+}
 
 void ATraversePawn::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
-    Yaw += Steering * TurnRateDegS * DeltaSeconds;
+    Yaw = FRotator::NormalizeAxis(Yaw + Steering * TurnRateDegS * DeltaSeconds);
     FVector Loc = GetActorLocation();
-    const FVector Forward = FRotator(0, Yaw, 0).Vector();
-    Loc += Forward * Throttle * DriveSpeedCmS * DeltaSeconds;
+    const FVector Forward = FRotator(0.f, Yaw, 0.f).Vector();
+    Loc += Forward * (Throttle * DriveSpeedCmS * DeltaSeconds);
 
     // Ride the streamed DEM: height here + slope from two probe points.
-    float GroundZ = Loc.Z;
-    if (Streamer && Streamer->GetGroundHeightCm(FVector2D(Loc.X, Loc.Y), GroundZ))
+    float GroundZ = 0.f;
+    if (IsValid(Streamer) && Streamer->GetGroundHeightCm(FVector2D(Loc.X, Loc.Y), GroundZ))
     {
         const float Lift = CurrentModel.bCanDrive ? 0.f : HoverHeightCm;
-        Loc.Z = FMath::FInterpTo(Loc.Z, GroundZ + Lift, DeltaSeconds, 8.f);
+        const float TargetZ = GroundZ + Lift;
+        if (!bSnappedToGround || FMath::Abs(Loc.Z - TargetZ) > 5000.f)
+        {
+            // First tile loaded (or a teleport): snap instead of falling
+            // from the spawn altitude for a second.
+            Loc.Z = TargetZ;
+            bSnappedToGround = true;
+        }
+        else
+        {
+            Loc.Z = FMath::FInterpTo(Loc.Z, TargetZ, DeltaSeconds, 10.f);
+        }
+
         float ZAhead = GroundZ, ZSide = GroundZ;
         const FVector2D P(Loc.X, Loc.Y);
         Streamer->GetGroundHeightCm(P + FVector2D(Forward.X, Forward.Y) * 200.f, ZAhead);
-        const FVector Right = FRotator(0, Yaw + 90.f, 0).Vector();
+        const FVector Right = FRotator(0.f, Yaw + 90.f, 0.f).Vector();
         Streamer->GetGroundHeightCm(P + FVector2D(Right.X, Right.Y) * 200.f, ZSide);
-        const float Pitch = -FMath::RadiansToDegrees(FMath::Atan2(ZAhead - GroundZ, 200.f));
-        const float Roll  =  FMath::RadiansToDegrees(FMath::Atan2(ZSide - GroundZ, 200.f));
+
+        // Positive pitch = nose up; positive roll = right side down.
+        const float Pitch = FMath::Clamp(
+            FMath::RadiansToDegrees(FMath::Atan2(ZAhead - GroundZ, 200.f)), -45.f, 45.f);
+        const float Roll = FMath::Clamp(
+            -FMath::RadiansToDegrees(FMath::Atan2(ZSide - GroundZ, 200.f)), -45.f, 45.f);
         SetActorRotation(FRotator(Pitch, Yaw, Roll));
     }
     else
     {
-        SetActorRotation(FRotator(0, Yaw, 0));
+        SetActorRotation(FRotator(0.f, Yaw, 0.f));
     }
     SetActorLocation(Loc);
 }

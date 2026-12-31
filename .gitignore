@@ -1,8 +1,18 @@
+# Unreal Engine generated folders
 Binaries/
 DerivedDataCache/
 Intermediate/
 Saved/
 .vs/
 *.sln
-Data/DEM/**/*.f32
-!Data/DEM/mars/*.f32
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+*.xcodeproj
+*.xcworkspace
+
+# DEM tiles: only the bundled Mars/Jezero starter extract is tracked.
+# Everything else is generated locally by Scripts/fetch_dem_tiles.py.
+Content/Data/DEM/**/*.f32
+!Content/Data/DEM/mars/*.f32

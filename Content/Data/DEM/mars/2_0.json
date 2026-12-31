@@ -1,0 +1,15 @@
+{
+ "world": "mars",
+ "tile": [
+  2,
+  0
+ ],
+ "size": 257,
+ "centreLat": 18.4447,
+ "centreLon": 77.4508,
+ "metersPerPixel": 463.09,
+ "gapPixelsFlat": 0,
+ "elevMinM": -4310.0,
+ "elevMaxM": -2772.0,
+ "source": "NASA MGS MOLA DEM mosaic 463 m/px (USGS Astrogeology) - Jezero sample"
+}

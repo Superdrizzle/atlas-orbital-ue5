@@ -9,11 +9,14 @@ a black map, traverse real topographic terrain, and reveal the world —
 unlocking faster vehicles level by level until you earn orbital scanning,
 the fastest of all.
 
-**Status:** C++ project skeleton + data + tile pipeline. It has **not**
-been compiled or run in Unreal Editor here (this workspace has no UE5 /
-GPU / Windows) — first open is on your PC, see Docs/SETUP.md. Expect
-first-compile fixes. Sections marked **Design** below are the game plan,
-not yet implemented; sections marked **Implemented** exist in code today.
+**Status:** C++ project skeleton + data + tile pipeline. The source has
+been reviewed and hardened for UE 5.3 (UHT/compile blockers, async tile
+loading, tile centring, camera/terrain alignment, null guards), but it
+has **not** been compiled or run in Unreal Editor here (this workspace
+has no UE5 / GPU / Windows) — first open is on your PC, see
+Docs/SETUP.md. Expect a few first-compile fixes. Sections marked
+**Design** below are the game plan, not yet implemented; sections marked
+**Implemented** exist in code today.
 
 ## The game (Design)
 
@@ -146,15 +149,25 @@ DEM gaps stay flat/logged, never invented — same rule as the app.
   gamepad support, subtitle/narration toggles.
 
 ## Flow (Implemented skeleton)
-1. **SelectMap** — `UAtlasSelectWidget`: world grid (9 worlds, colour-coded
-   like the app) → location list (132 locations imported from the Android
-   app) → model selector (12 NASA models, real photo cards; in Campaign,
-   locked vehicles show as silhouettes — Design) → **Traverse** button.
-2. **TraverseMap** — `ATraverseGameMode` reads the three selections from
-   `UAtlasGameInstance`, spawns `ATopoTileStreamer` centred on the
-   location and `ATraversePawn` wearing the selected model.
-3. Drive: WASD/stick, mouse orbit, wheel zoom. The model rides the DEM
-   height + slope; new tiles stream in ahead and drop behind.
+1. **SelectMap** — `AAtlasSelectGameMode` (project default game mode,
+   UI-only: no pawn, mouse cursor, UI input mode) creates
+   `UAtlasSelectWidget`. The widget builds a three-column layout in C++
+   when no Blueprint asset is used, so the map works with zero UMG
+   assets: world grid (9 worlds, colour-coded like the app) → location
+   list (132 locations with real descriptions + facts imported from the
+   Android app) → model selector (12 NASA models) → **Traverse** button.
+   A Blueprint subclass (`WBP_AtlasSelect`) can replace the layout and
+   bind the same named widgets.
+2. **TraverseMap** — `ATraverseGameMode` (map World Settings override, or
+   the `TraverseMode` game-mode alias used by the Traverse button) reads
+   the three selections from `UAtlasGameInstance` (falling back to a
+   valid default if launched directly), spawns `ATopoTileStreamer`
+   centred on the location and `ATraversePawn` wearing the selected
+   model. A movable directional light is spawned only if the map has
+   none.
+3. Drive: WASD / left stick, mouse / right stick orbit, wheel / triggers
+   zoom. The model rides the DEM height + slope; new tiles stream in
+   ahead and drop behind.
 
 ## Worlds & topographic sources (complete orbital scans)
 Mars (MOLA 463 m/px) · Moon (LOLA) · Mercury (MESSENGER DEM) ·
@@ -164,13 +177,17 @@ Pluto/Europa excluded: no complete scan, same rule as the app.
 
 ## Terrain streaming (Implemented)
 `Scripts/fetch_dem_tiles.py` cuts a world's global DEM mosaic into
-257×257 float32 heightmap tiles under `Data/DEM/<world>/`, tile (0,0)
+257×257 float32 heightmap tiles under `Content/Data/DEM/<world>/`
+(staged into packaged builds by `Config/DefaultGame.ini`), tile (0,0)
 centred on the location. `ATopoTileStreamer` keeps a 5×5 tile window
-loaded around the player (async disk load, procedural mesh per tile,
-true scale, per-world vertical exaggeration + gravity).
-Sample Mars/Jezero tiles (MOLA, via the mars-terrain repo) are included
-so Mars → Perseverance works before you fetch anything; the extract is
-small, so tile edges beyond it are flat.
+loaded around the player (async disk load with lifetime/staleness
+guards, procedural mesh per tile with normals/tangents, true scale,
+per-world vertical exaggeration + gravity). World X = east, Y = south,
+Z = elevation; the tile-centring convention is shared by the script and
+the streamer so adjacent tiles join seamlessly.
+A real 5×5 Mars/Jezero extract (25 tiles, NASA MGS MOLA 463 m/px via
+USGS Astrogeology) is bundled so Mars → Perseverance works before you
+fetch anything; the extract is small, so tiles beyond it are flat.
 
 ## Models
 Perseverance, Curiosity, Opportunity, Spirit, Ingenuity, InSight,
@@ -204,12 +221,15 @@ of them from the start.
   (Free Explore, NG+, photo) + accessibility pass.
 
 ## Layout
-- `Source/AtlasOrbitalUE5/Core` — types, GameInstance catalogue, game mode
+- `Source/AtlasOrbitalUE5/Core` — types, GameInstance catalogue,
+  `ATraverseGameMode`, `AAtlasSelectGameMode`
 - `Source/AtlasOrbitalUE5/Terrain` — DEM tile streamer
 - `Source/AtlasOrbitalUE5/Player` — traverse pawn
 - `Source/AtlasOrbitalUE5/UI` — selection widget + card button
 - `Content/Data/worlds.json`, `models.json` — generated by
   `Scripts/import_atlas.py` from the Android app (single source of truth)
+- `Content/Data/DEM/<world>/` — streamed DEM tiles (sample Mars/Jezero
+  tiles bundled; everything else generated by the script)
 - `Scripts/fetch_dem_tiles.py` — DEM mosaic → streamed tiles
 - `Docs/SETUP.md`, `Docs/BLUEPRINTS.md`
 - `docs/branding/` — mesh terrain + mesh rover branding (banner, logo,
